@@ -1688,10 +1688,24 @@ img.photo {
   min-height: 36px;
 }
 
-/* Nouveau logo, plus large : la mention « Apnée & plongée en fosse » se masque
-   quand le menu complet doit tenir sur une ligne */
-@media (min-width: 1361px) {
+/* Logo réduit, avec la mention « Apnée & plongée en fosse » à côté */
+.logo__image {
+  height: 44px;
+}
+
+@media (max-width: 760px) {
+  .logo {
+    gap: 10px;
+  }
+
+  .logo__image {
+    height: 38px;
+  }
+
   .logo__metier {
-    display: none;
+    display: block;
+    padding-left: 10px;
+    font-size: 0.75rem;
+    white-space: nowrap;
   }
 }
