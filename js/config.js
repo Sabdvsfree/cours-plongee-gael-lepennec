@@ -13,13 +13,25 @@ window.REGLAGES = {
      dans cette boîte. Exemple : "1a2b3c4d-1234-5678-9abc-def012345678" */
   cleFormulaire: "",
 
-  /* Liens de paiement Stripe des bons cadeaux, un par offre.
+  /* Liens de paiement Stripe des bons cadeaux : un par offre et par formule.
+     Pour les liens « Collectif », régler la quantité minimum à 2 dans Stripe
+     (le prix collectif est par personne, à partir de 2 personnes).
      Exemple : "https://buy.stripe.com/xxxxxxxx" */
   paiement: {
-    bonBapteme: "",
-    bonIndividuel: "",
-    bonCollectif: "",
-    bonApnee: ""
+    bonBaptemeIndividuel: "",          // 110 €
+    bonBaptemeCollectif: "",           // 75 € par personne
+    bonCoursIndividuel: "",            // 110 €
+    bonCoursCollectif: "",             // 80 € par personne
+    bonN1AnmpIndividuel: "",           // 600 €
+    bonN1AnmpCollectif: "",            // 450 € par personne
+    bonOwdSsiIndividuel: "",           // 520 €
+    bonOwdSsiCollectif: "",            // 370 € par personne
+    bonApneeDecouverteIndividuel: "",  // 110 €
+    bonApneeDecouverteCollectif: "",   // 80 € par personne
+    bonApneeAisanceIndividuel: "",     // 110 €
+    bonApneeAisanceCollectif: "",      // 80 € par personne
+    bonApneePass5Individuel: "",       // 500 €
+    bonApneePass5Collectif: ""         // 350 € par personne
   }
 
   /* Pas d'acompte : les séances se règlent sur place, le jour J

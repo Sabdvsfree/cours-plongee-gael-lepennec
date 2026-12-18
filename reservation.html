@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Réserver une plongée — Gaël Le Pennec · Moniteur de plongée à Paris</title>
-  <meta name="description" content="Envoyez votre demande de baptême, de cours collectif ou de cours individuel en fosse près de Paris.">
+  <title>Réserver une séance — Gaël Le Pennec · Apnée et plongée en fosse</title>
+  <meta name="description" content="Envoyez votre demande de baptême, de cours, de formation ou d'apnée en fosse, à Villeneuve-la-Garenne ou à Antony.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261123">
+  <link rel="stylesheet" href="css/styles.css?v=20261218">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -22,6 +22,8 @@
       <nav class="nav" id="menu" aria-label="Navigation principale">
         <a href="apnee.html">Apnée</a>
         <a href="plongee.html">Plongée</a>
+        <a href="fosses.html">Vos fosses</a>
+        <a href="questions.html">Vos questions</a>
         <a href="offrir.html">Bon cadeau</a>
         <a href="index.html#moniteur">Votre moniteur</a>
         <!-- Remplacer le numéro dans href (format international) et dans le texte -->
@@ -36,16 +38,17 @@
     <div class="reservation__infos">
       <div class="entete-section" style="margin-bottom: 0">
         <h1 style="font-size: clamp(2rem, 4vw, 2.75rem)">Réserver une séance</h1>
-        <p class="chapeau">Indiquez l'activité et la date souhaitée. Rien à payer en ligne : vous réglez sur place, le jour J.</p>
+        <p class="chapeau">Indiquez l'activité, la formule, la fosse et la date souhaitée. Rien à payer en ligne : vous réglez sur place, le jour J.</p>
       </div>
       <ol class="deroule">
         <li>Vous envoyez votre demande. Gaël la reçoit par e-mail.</li>
         <li>Sous 48 h, il vous confirme la date par e-mail.</li>
-        <li>Le jour J, vous réglez sur place : <strong>espèces, chèque ou carte bancaire</strong>.</li>
+        <li><span>Le jour J, vous réglez sur place : <strong>espèces, chèque ou carte bancaire</strong>.</span></li>
       </ol>
       <p class="petit">La carte se paie sans contact sur le téléphone de Gaël, ou en scannant un QR code avec le vôtre. Paiement sécurisé par Stripe.</p>
       <p class="petit">Vous avez un bon cadeau ? Cochez la case dans le formulaire : vous n'avez rien à payer.</p>
-      <p class="petit">Annulation ou report gratuit jusqu'à 48 h avant la plongée. Vous préférez appeler ? [TÉLÉPHONE].</p>
+      <p class="petit">Cours collectifs : à partir de 2 personnes réservées ensemble, 4 au maximum. Seul ? Choisissez la formule individuelle.</p>
+      <p class="petit">Annulation ou report gratuit jusqu'à 48 h avant la séance. Vous préférez appeler ? [TÉLÉPHONE].</p>
       <p class="petit">C'est pour offrir ? <a href="offrir.html">Commandez plutôt un bon cadeau</a>, sans date à fixer.</p>
     </div>
 
@@ -59,17 +62,37 @@
         <select id="offre" name="offre">
           <optgroup label="Plongée">
             <option value="bapteme">Baptême de plongée</option>
-            <option value="collectif">Cours collectif de plongée</option>
-            <option value="individuel">Cours individuel de plongée</option>
+            <option value="cours">Cours de plongée</option>
+            <option value="n1-anmp">Formation Niveau 1 ANMP</option>
+            <option value="owd-ssi">Formation Open Water Diver Indoor SSI</option>
+            <option value="nitrox-anmp">Spécialité Nitrox ANMP</option>
+            <option value="nitrox-ssi">Spécialité Nitrox SSI</option>
+            <option value="vetement-sec-anmp">Spécialité Vêtement sec ANMP</option>
+            <option value="vetement-sec-ssi">Spécialité Vêtement sec SSI</option>
           </optgroup>
           <optgroup label="Apnée">
             <option value="apnee-decouverte">Découverte de l'apnée</option>
-            <option value="apnee-collectif">Cours collectif d'apnée</option>
-            <option value="apnee-individuel">Cours individuel d'apnée</option>
+            <option value="apnee-aisance">Cours d'aisance apnée, 10 ou 20&nbsp;m</option>
+            <option value="apnee-pass5">Pass 5 séances d'apnée</option>
           </optgroup>
-          <option value="autre">Groupe, déplacement ou sortie en mer</option>
+          <option value="sur-mesure">Sur mesure : groupe, autre fosse, sortie en mer ou en lac</option>
         </select>
       </div>
+
+      <fieldset class="champ choix" id="champ-formule">
+        <legend>Formule</legend>
+        <label class="case"><input type="radio" name="formule" value="individuel" checked> Individuel : seul avec le moniteur</label>
+        <label class="case"><input type="radio" name="formule" value="collectif"> Collectif : à partir de 2 personnes, 4 au maximum</label>
+      </fieldset>
+
+      <fieldset class="champ choix" id="champ-fosse">
+        <legend>Fosse</legend>
+        <label class="case"><input type="radio" name="fosse" value="villeneuve" checked> Villeneuve-la-Garenne, au nord</label>
+        <label class="case" id="choix-antony"><input type="radio" name="fosse" value="antony"> Antony, au sud</label>
+        <label class="case" id="choix-autre" hidden><input type="radio" name="fosse" value="autre"> Autre lieu : mer, lac ou autre fosse</label>
+        <span class="champ__alerte" id="alerte-nitrox" hidden>La formation nitrox a lieu uniquement à la fosse de Villeneuve-la-Garenne, équipée pour le nitrox.</span>
+        <span class="champ__aide"><a href="fosses.html">Voir les deux fosses et leurs horaires</a></span>
+      </fieldset>
 
       <div class="rangee">
         <div class="champ">
@@ -78,8 +101,15 @@
         </div>
         <div class="champ">
           <label for="personnes">Nombre de personnes</label>
-          <input id="personnes" name="personnes" type="number" min="1" max="12" value="1" inputmode="numeric">
+          <input id="personnes" name="personnes" type="number" min="1" max="4" value="1" inputmode="numeric">
+          <span class="champ__aide" id="aide-personnes">1 personne en individuel.</span>
         </div>
+      </div>
+
+      <div class="panier" id="panier" aria-live="polite">
+        <span class="panier__detail" id="panier-detail"></span>
+        <span class="panier__total" id="panier-total"></span>
+        <span class="panier__detail">À régler sur place, le jour J.</span>
       </div>
 
       <div class="champ">
@@ -130,7 +160,7 @@
       <div class="pied__bloc">
         <span class="pied__nom">Gaël Le Pennec · Apnée et plongée en fosse</span>
         <span>Paris et Île-de-France · Déplacements sur demande</span>
-        <span>[DIPLÔME] · Carte professionnelle n° [NUMÉRO]</span>
+        <span>DEJEPS plongée · MEF1 apnée · Carte professionnelle n° 0921ED0035</span>
       </div>
       <div class="pied__bloc">
         <a href="tel:+33000000000">[TÉLÉPHONE]</a>
@@ -140,6 +170,8 @@
       <div class="pied__bloc">
         <a href="apnee.html">Apnée</a>
         <a href="plongee.html">Plongée</a>
+        <a href="fosses.html">Vos fosses</a>
+        <a href="questions.html">Vos questions</a>
         <a href="reservation.html">Réserver</a>
         <a href="offrir.html">Offrir un bon cadeau</a>
         <a href="reservation.html?bon=1">Utiliser un bon cadeau</a>
@@ -149,7 +181,7 @@
     </div>
   </footer>
 
-  <script src="js/config.js?v=20261123"></script>
-  <script src="js/main.js?v=20261123"></script>
+  <script src="js/config.js?v=20261218"></script>
+  <script src="js/main.js?v=20261218"></script>
 </body>
 </html>

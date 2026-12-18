@@ -10,11 +10,15 @@ Les choix de structure viennent d'un benchmark de sites et de fiches de plongée
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Accueil : accroche, votre moniteur, trois offres, parcours, galerie, avis, déplacements, bon cadeau, questions fréquentes |
+| `index.html` | Accueil : accroche, apnée ou plongée, votre moniteur et ses diplômes, galerie, avis, bon cadeau, renvoi vers Vos questions |
+| `apnee.html` | Apnée : déroulé, découverte, cours d'aisance 10 ou 20 m, pass 5 séances, sur mesure |
+| `plongee.html` | Plongée : séances (baptême, cours), formations Niveau 1 ANMP et Open Water Diver SSI, spécialités nitrox et vêtement sec, sur mesure |
+| `fosses.html` | Onglet « Vos fosses » : Villeneuve-la-Garenne et Antony, adresses, horaires, créneaux d'apnée |
+| `questions.html` | Onglet « Vos questions » : questions fréquentes, dont ANMP ou SSI |
 | `bapteme.html` | Fiche complète du baptême : chiffres clés, déroulé, compris, à apporter, conditions |
 | `cours-collectifs.html` | Fiche des cours en petit groupe |
 | `cours-individuels.html` | Fiche des cours en tête-à-tête |
-| `reservation.html` | Demande de réservation, avec date souhaitée |
+| `reservation.html` | Demande de réservation : activité, formule (individuel ou collectif dès 2 personnes, 4 au maximum), fosse, date, panier |
 | `offrir.html` | Choix et paiement d'un bon cadeau, sans date |
 | `confirmation.html` | Récapitulatif et étapes suivantes, en deux variantes : réservation ou bon cadeau |
 | `mentions-legales.html` | Canevas des mentions légales, annulation et météo |
@@ -67,20 +71,22 @@ GitHub Pages demande un dépôt public avec un compte gratuit. Tant que le site 
 Tout ce qui est entre crochets. Dans VS Code : **Rechercher dans les fichiers** (Ctrl+Maj+F) puis taper `[`.
 
 - [ ] `[ZONE DE DÉPLACEMENT]`
-- [ ] Nom et adresse de la ou des fosses, temps de trajet depuis Paris, règles de la fosse (maillot, bonnet, casier)
+- [x] Les deux fosses (Villeneuve-la-Garenne et Antony), horaires et créneaux d'apnée. Adresses à faire confirmer par Gaël
+- [ ] Les photos des deux fosses (page `fosses.html`)
 - [ ] `[TÉLÉPHONE]` : dans le texte, et dans les liens `tel:+33000000000` (rechercher `tel:`)
 - [ ] `[ADRESSE E-MAIL]`, `[RÉSEAUX SOCIAUX]`
-- [ ] Pour chaque offre : `[PRIX]`, `[DURÉE]`, `[PROFONDEUR]`, `[ÂGE]`, `[NOMBRE]`
+- [x] Prix, durées et nombre d'élèves de chaque offre (retours de Gaël, décembre 2026)
 - [ ] Cours collectifs : public visé, niveau requis, jours et horaires, taille des groupes, inscription à la séance ou au cycle
 - [ ] Cours individuels : niveaux acceptés, pack de séances ou non
 - [ ] Les cours préparent-ils une certification ? Si oui, laquelle et avec quel organisme (FFESSM, PADI, SSI)
-- [ ] `[DIPLÔME]`, numéro de carte professionnelle, assureur
+- [x] Diplômes et numéro de carte professionnelle
+- [ ] Assureur
 - [ ] `[NOTE]/5 sur [NOMBRE] avis` : à supprimer s'il n'a pas encore d'avis
 - [ ] Trois avis réels, avec l'accord des personnes
-- [ ] Les neuf réponses des questions fréquentes
+- [x] Les réponses des questions fréquentes (page `questions.html`)
 - [ ] Les photos : le site affiche pour l'instant des **photos d'illustration fictives** (Pexels, libres de droits), chargées depuis images.pexels.com. Les remplacer par les vraies photos de Gaël (dossier `images/`) avant la mise en ligne publique : chaque photo est précédée du commentaire `Photo d'illustration à remplacer`
 - [ ] `[DÉLAI]` d'annulation et de réponse, validité des bons cadeaux
-- [ ] Apnée : formules proposées, prix, diplôme d'apnée
+- [x] Apnée : formules proposées, prix, diplôme d'apnée
 - [ ] Les mentions légales, à faire vérifier avant la mise en ligne publique
 
 ## Hypothèses à confirmer pendant l'entretien
@@ -148,16 +154,19 @@ La clé est visible dans le code du site : c'est prévu ainsi par Web3Forms. Ell
 ### 2. Encaisser (Stripe)
 
 1. Le moniteur ouvre un compte Stripe à son nom, avec son numéro SIRET et un compte bancaire à son nom (un compte personnel séparé suffit).
-2. Il crée quatre **liens de paiement** pour les bons depuis le tableau de bord Stripe :
+2. Il crée quatorze **liens de paiement** pour les bons (un par bon et par formule) depuis le tableau de bord Stripe :
 
 | Lien | Prix | Réglages |
 |---|---|---|
-| Bon baptême | [PRIX] € | Quantité modifiable. Champs personnalisés : « Prénom du bénéficiaire », « Petit mot (facultatif) ». Après le paiement : rediriger vers `https://[ADRESSE DU SITE]/confirmation.html?type=cadeau` |
-| Bon cours individuel | [PRIX] € | Mêmes réglages |
-| Bon cours collectif | [PRIX] € | Mêmes réglages |
-| Bon découverte de l'apnée | [PRIX] € | Mêmes réglages |
+| Bon baptême, individuel / collectif | 110 € / 75 € | Champs personnalisés : « Prénom du bénéficiaire », « Petit mot (facultatif) ». Après le paiement : rediriger vers `https://[ADRESSE DU SITE]/confirmation.html?type=cadeau`. Pour chaque lien collectif : quantité modifiable, minimum 2 |
+| Bon cours de plongée, individuel / collectif | 110 € / 80 € | Mêmes réglages |
+| Bon formation Niveau 1 ANMP, individuel / collectif | 600 € / 450 € | Mêmes réglages |
+| Bon formation Open Water Diver SSI, individuel / collectif | 520 € / 370 € | Mêmes réglages |
+| Bon découverte de l'apnée, individuel / collectif | 110 € / 80 € | Mêmes réglages |
+| Bon cours d'aisance apnée, individuel / collectif | 110 € / 80 € | Mêmes réglages |
+| Bon pass 5 séances d'apnée, individuel / collectif | 500 € / 350 € | Mêmes réglages |
 
-3. Coller les quatre liens des bons dans `js/config.js`, rubrique `paiement`.
+3. Coller les quatorze liens des bons dans `js/config.js`, rubrique `paiement`.
 4. Pour le jour J : installer l'application Stripe Dashboard sur son téléphone (iPhone sous iOS 17 ou plus, ou Android) et activer Tap to Pay. En secours, créer un lien de paiement par formule et imprimer son QR code.
 
 Commencer en **mode test** de Stripe pour essayer les paiements sans vraie carte, puis passer en mode réel.

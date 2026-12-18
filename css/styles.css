@@ -1354,3 +1354,336 @@ img.photo {
 .grille--4 .carte .carte__details {
   margin-top: auto;
 }
+
+/* ==========================================================================
+   Retours de Gaël (décembre 2026) : grilles tarifaires, fosses, panier
+   ========================================================================== */
+
+/* Le menu a deux onglets de plus : il se replie un peu plus tôt */
+
+@media (min-width: 1201px) and (max-width: 1360px) {
+  .menu-bouton {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 24px 20px;
+    background: var(--blanc);
+    border-bottom: 1px solid var(--bordure);
+  }
+
+  .nav.est-ouvert {
+    display: flex;
+  }
+}
+
+/* Grilles tarifaires */
+
+.bloc-tarifs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.bloc-tarifs:first-of-type {
+  margin-top: 0;
+}
+
+.bloc-tarifs h3 {
+  font-size: 1.5rem;
+}
+
+.bloc-tarifs > p {
+  color: var(--texte-doux);
+  max-width: 800px;
+}
+
+.tableau-defilant {
+  overflow-x: auto;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  background: var(--blanc);
+}
+
+.tarifs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  min-width: 520px;
+}
+
+.tarifs th,
+.tarifs td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--bordure);
+  vertical-align: top;
+}
+
+.tarifs thead th {
+  background: var(--marine);
+  color: var(--blanc);
+  font-family: var(--titres);
+  font-weight: 600;
+}
+
+.tarifs tbody tr:last-child th,
+.tarifs tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tarifs tbody th {
+  font-weight: 600;
+}
+
+.tarifs tbody th span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  color: var(--texte-doux);
+}
+
+.tarifs td {
+  font-family: var(--titres);
+  font-weight: 700;
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+.encadre {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-left: 4px solid var(--bleu);
+  border-radius: 12px;
+  padding: 20px 24px;
+  max-width: 900px;
+}
+
+.encadre strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.encadre ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--texte-doux);
+  font-size: 0.9375rem;
+}
+
+/* Prix sur deux lignes : individuel / collectif */
+
+.prix-double {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prix-double li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.9375rem;
+  color: var(--texte-doux);
+}
+
+.prix-double strong {
+  font-family: var(--titres);
+  font-size: 1.375rem;
+  color: var(--texte);
+  white-space: nowrap;
+}
+
+/* Page « Vos fosses » */
+
+.fosse {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.fosse > img.photo {
+  border-radius: 0;
+  min-height: 260px;
+  height: 260px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.fosse__texte {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fosse__texte > p {
+  color: var(--texte-doux);
+}
+
+.fosse__adresse {
+  font-style: normal;
+  font-weight: 500;
+}
+
+.horaires {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.horaires h4 {
+  font-family: var(--titres);
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+
+.horaires ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9375rem;
+  color: var(--texte-doux);
+}
+
+.etiquette {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--fond);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--bleu-fonce);
+}
+
+@media (max-width: 760px) {
+  .horaires {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Réservation : le panier */
+
+.panier {
+  background: var(--fond);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9375rem;
+}
+
+.panier__total {
+  font-family: var(--titres);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.panier__detail {
+  color: var(--texte-doux);
+}
+
+.champ__alerte {
+  font-size: 0.875rem;
+  color: #8a4b0f;
+  background: #fff6e8;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+/* Bons cadeaux : deux boutons par carte */
+
+.carte .groupe-boutons {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.carte .groupe-boutons .bouton {
+  width: 100%;
+  margin-top: 0;
+}
+
+.titre-groupe {
+  margin: 40px 0 20px;
+  font-size: 1.5rem;
+}
+
+.titre-groupe:first-of-type {
+  margin-top: 0;
+}
+
+/* Cartes de bons cadeaux : prix et boutons alignés en bas, quelle que soit la grille */
+.carte:has(.carte__details) > p {
+  flex-grow: 0;
+}
+
+.carte .carte__details {
+  margin-top: auto;
+}
+
+/* Réservation : choix de la formule et de la fosse */
+
+.choix {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.choix legend {
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.choix .case input {
+  accent-color: var(--bleu);
+}
+
+.choix .case:has(input:disabled) {
+  color: var(--bordure-forte);
+}
+
+.choix .case {
+  font-weight: 400;
+  font-size: 0.9375rem;
+}
+
+.choix .case input {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.choix .case {
+  min-height: 36px;
+}

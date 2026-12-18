@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Offrir un bon cadeau de plongée — Gaël Le Pennec · Moniteur de plongée à Paris</title>
-  <meta name="description" content="Offrez un baptême ou un cours de plongée en fosse près de Paris : bon cadeau envoyé par e-mail, sans date à fixer.">
+  <meta name="description" content="Offrez un baptême, un cours, une formation ANMP ou SSI, ou une séance d'apnée en fosse près de Paris : bon cadeau envoyé par e-mail, sans date à fixer.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261123">
+  <link rel="stylesheet" href="css/styles.css?v=20261218">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -22,6 +22,8 @@
       <nav class="nav" id="menu" aria-label="Navigation principale">
         <a href="apnee.html">Apnée</a>
         <a href="plongee.html">Plongée</a>
+        <a href="fosses.html">Vos fosses</a>
+        <a href="questions.html">Vos questions</a>
         <a href="offrir.html" aria-current="page">Bon cadeau</a>
         <a href="index.html#moniteur">Votre moniteur</a>
         <!-- Remplacer le numéro dans href (format international) et dans le texte -->
@@ -37,62 +39,141 @@
       <div class="accroche__texte">
         <p class="surtitre">Bon cadeau</p>
         <h1>Offrir une plongée ou une séance d'apnée</h1>
-        <p class="chapeau">Vous payez en ligne, la personne choisit sa date quand elle veut, pendant un an.</p>
+        <p class="chapeau">Baptême, cours, formation ou apnée : vous payez en ligne, la personne choisit sa date et sa fosse quand elle veut, pendant un an.</p>
       </div>
     </section>
 
     <section class="section section--blanche">
       <div class="conteneur">
         <!-- Visible tant que les liens Stripe ne sont pas collés dans js/config.js -->
-        <div class="message message--info" id="demo-paiement" hidden>Version de démonstration : le paiement Stripe n'est pas encore branché. Le bouton « Payer et offrir » mène directement à la page de confirmation, sans rien payer, pour montrer la suite.</div>
+        <div class="message message--info" id="demo-paiement" hidden>Version de démonstration : le paiement Stripe n'est pas encore branché. Les boutons « Offrir » mènent directement à la page de confirmation, sans rien payer, pour montrer la suite.</div>
+        <h2 class="titre-groupe">Plongée</h2>
         <div class="grille grille--4">
           <article class="carte carte--blanche">
             <span class="surtitre">Pour une première fois</span>
             <h3>Un baptême de plongée</h3>
-            <p>Une première immersion en fosse, seul avec le moniteur. Aucune expérience nécessaire.</p>
+            <p>Une première immersion en fosse, sans aucune expérience.</p>
             <details class="carte__details">
               <summary>En savoir plus</summary>
-              <p>20 à 30 minutes sous l'eau, jusqu'à 6 m, avec le moniteur à ses côtés. Explications au sec, puis mise à l'eau là où on a pied. Tout le matériel est fourni. Dès 8 ans, sans certificat médical : il suffit d'être à l'aise dans l'eau.</p>
+              <p>2 h de séance : montage du matériel, briefing, plongée jusqu'à 6 m et débriefing. Tout le matériel est fourni. Dès 8 ans, sans certificat médical : il suffit d'être à l'aise dans l'eau.</p>
             </details>
-            <p class="carte__prix">[PRIX] €</p>
-            <a class="bouton bouton--principal" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonBapteme">Payer et offrir</a>
+            <ul class="prix-double">
+              <li>Individuel <strong>110 €</strong></li>
+              <li>Collectif, dès 2 personnes <strong>75 €</strong></li>
+            </ul>
+            <div class="groupe-boutons">
+              <a class="bouton bouton--principal" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonBaptemeIndividuel">Offrir en individuel</a>
+              <a class="bouton bouton--secondaire" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonBaptemeCollectif">Offrir en collectif</a>
+            </div>
           </article>
+          <article class="carte carte--blanche">
+            <span class="surtitre">Pour progresser</span>
+            <h3>Un cours de plongée</h3>
+            <p>Une séance en fosse, seul avec le moniteur ou en petit groupe.</p>
+            <p class="carte__condition">Réservé à une personne qui a déjà fait un baptême. Sinon, offrez plutôt le baptême.</p>
+            <details class="carte__details">
+              <summary>En savoir plus</summary>
+              <p>2 h de séance : prendre confiance, revoir les gestes de sécurité, travailler sa flottabilité. Matériel et entrée de la fosse compris. Un certificat médical de non contre-indication sera demandé.</p>
+            </details>
+            <ul class="prix-double">
+              <li>Individuel <strong>110 €</strong></li>
+              <li>Collectif, dès 2 personnes <strong>80 €</strong></li>
+            </ul>
+            <div class="groupe-boutons">
+              <a class="bouton bouton--principal" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonCoursIndividuel">Offrir en individuel</a>
+              <a class="bouton bouton--secondaire" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonCoursCollectif">Offrir en collectif</a>
+            </div>
+          </article>
+          <article class="carte carte--blanche">
+            <span class="surtitre">Pour devenir plongeur</span>
+            <h3>Une formation Niveau 1 ANMP</h3>
+            <p>Le premier niveau français, reconnu à l'international.</p>
+            <details class="carte__details">
+              <summary>En savoir plus</summary>
+              <p>5 h de pratique en fosse et 1 h de théorie en visioconférence. Diplômé à la fin du stage, il reste 4 plongées à faire en lac ou en mer. Un certificat médical sera demandé.</p>
+            </details>
+            <ul class="prix-double">
+              <li>Individuel <strong>600 €</strong></li>
+              <li>Collectif, dès 2 personnes <strong>450 €</strong></li>
+            </ul>
+            <div class="groupe-boutons">
+              <a class="bouton bouton--principal" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonN1AnmpIndividuel">Offrir en individuel</a>
+              <a class="bouton bouton--secondaire" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonN1AnmpCollectif">Offrir en collectif</a>
+            </div>
+          </article>
+          <article class="carte carte--blanche">
+            <span class="surtitre">Pour devenir plongeur</span>
+            <h3>Une formation Open Water Diver SSI</h3>
+            <p>Le premier niveau international SSI, en version Indoor.</p>
+            <details class="carte__details">
+              <summary>En savoir plus</summary>
+              <p>5 h de pratique en fosse, 1 h de théorie en visioconférence et l'accès aux cours en ligne MySSI. Diplômé à la fin du stage, il reste 4 plongées à faire, dans n'importe quel centre SSI. Un certificat médical sera demandé.</p>
+            </details>
+            <ul class="prix-double">
+              <li>Individuel <strong>520 €</strong></li>
+              <li>Collectif, dès 2 personnes <strong>370 €</strong></li>
+            </ul>
+            <div class="groupe-boutons">
+              <a class="bouton bouton--principal" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonOwdSsiIndividuel">Offrir en individuel</a>
+              <a class="bouton bouton--secondaire" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonOwdSsiCollectif">Offrir en collectif</a>
+            </div>
+          </article>
+        </div>
+        <h2 class="titre-groupe">Apnée</h2>
+        <div class="grille grille--3">
           <article class="carte carte--blanche">
             <span class="surtitre">Pour une première fois</span>
             <h3>Une découverte de l'apnée</h3>
-            <p>Une première séance d'apnée en fosse, en petit groupe. Aucune expérience nécessaire.</p>
+            <p>Une première séance d'apnée en fosse. Aucune expérience nécessaire.</p>
             <details class="carte__details">
               <summary>En savoir plus</summary>
-              <p>1 h 30, dont 1 h dans l'eau : respiration et relaxation au sec, premières apnées en surface, puis une descente douce le long d'un câble. Matériel fourni. Dès 12 ans, avec un certificat médical de non contre-indication à l'apnée.</p>
+              <p>2 h à Villeneuve-la-Garenne ou 1 h 30 à Antony : respiration et relaxation au sec, premières apnées, puis une descente douce le long d'un câble. Matériel fourni. Dès 12 ans, sans certificat médical.</p>
             </details>
-            <p class="carte__prix">[PRIX] €</p>
-            <a class="bouton bouton--principal" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonApnee">Payer et offrir</a>
+            <ul class="prix-double">
+              <li>Individuel <strong>110 €</strong></li>
+              <li>Collectif, dès 2 personnes <strong>80 €</strong></li>
+            </ul>
+            <div class="groupe-boutons">
+              <a class="bouton bouton--principal" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonApneeDecouverteIndividuel">Offrir en individuel</a>
+              <a class="bouton bouton--secondaire" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonApneeDecouverteCollectif">Offrir en collectif</a>
+            </div>
           </article>
           <article class="carte carte--blanche">
             <span class="surtitre">Pour progresser</span>
-            <h3>Un cours individuel</h3>
-            <p>Une séance en tête-à-tête avec le moniteur, en plongée ou en apnée.</p>
-            <p class="carte__condition">En plongée, ce cours est réservé à une personne qui a déjà fait un baptême. Sinon, offrez plutôt le baptême.</p>
+            <h3>Un cours d'aisance, 10 ou 20&nbsp;m</h3>
+            <p>Une séance pour gagner en confiance et descendre plus loin.</p>
             <details class="carte__details">
               <summary>En savoir plus</summary>
-              <p>1 h dans l'eau avec le moniteur pour elle seule : prendre confiance, revoir les gestes de sécurité, travailler sa flottabilité ou, en apnée, sa respiration et sa descente. Matériel et entrée de la fosse compris. Un certificat médical de non contre-indication sera demandé.</p>
+              <p>Apnée statique, dynamique et descente le long du câble, jusqu'à 10 ou 20&nbsp;m selon le niveau. Matériel et entrée de la fosse compris. Un certificat médical de non contre-indication à l'apnée sera demandé.</p>
             </details>
-            <p class="carte__prix">[PRIX] €</p>
-            <a class="bouton bouton--principal" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonIndividuel">Payer et offrir</a>
+            <ul class="prix-double">
+              <li>Individuel <strong>110 €</strong></li>
+              <li>Collectif, dès 2 personnes <strong>80 €</strong></li>
+            </ul>
+            <div class="groupe-boutons">
+              <a class="bouton bouton--principal" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonApneeAisanceIndividuel">Offrir en individuel</a>
+              <a class="bouton bouton--secondaire" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonApneeAisanceCollectif">Offrir en collectif</a>
+            </div>
           </article>
           <article class="carte carte--blanche">
-            <span class="surtitre">Pour progresser</span>
-            <h3>Un cours collectif</h3>
-            <p>Une séance en petit groupe, en plongée ou en apnée.</p>
-            <p class="carte__condition">En plongée, ce cours est réservé à une personne qui a déjà fait un baptême. Sinon, offrez plutôt le baptême.</p>
+            <span class="surtitre">Pour s'entraîner</span>
+            <h3>Un pass 5 séances d'apnée</h3>
+            <p>Cinq séances pour progresser régulièrement, avec le même moniteur.</p>
             <details class="carte__details">
               <summary>En savoir plus</summary>
-              <p>1 h dans l'eau en petit groupe (4 plongeurs ou 6 apnéistes au maximum), avec des exercices en binôme pour apprendre et progresser. Matériel et entrée de la fosse compris. Dès 12 ans, avec un certificat médical de non contre-indication.</p>
+              <p>Cinq séances à planifier avec Gaël, à Villeneuve-la-Garenne ou Antony. Matériel et entrée de la fosse compris. Un certificat médical de non contre-indication à l'apnée sera demandé.</p>
             </details>
-            <p class="carte__prix">[PRIX] €</p>
-            <a class="bouton bouton--principal" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonCollectif">Payer et offrir</a>
+            <ul class="prix-double">
+              <li>Individuel <strong>500 €</strong></li>
+              <li>Collectif, dès 2 personnes <strong>350 €</strong></li>
+            </ul>
+            <div class="groupe-boutons">
+              <a class="bouton bouton--principal" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonApneePass5Individuel">Offrir en individuel</a>
+              <a class="bouton bouton--secondaire" href="confirmation.html?type=cadeau&amp;demo=1" data-paiement="bonApneePass5Collectif">Offrir en collectif</a>
+            </div>
           </article>
         </div>
+        <p class="note">En collectif, le prix est par personne et la séance se fait à partir de 2 personnes : idéal pour offrir à un couple ou à deux amis. Pour offrir une spécialité (nitrox ou vêtement sec), contactez Gaël.</p>
         <p class="note">Un doute sur le bon à offrir ? Le baptême de plongée et la découverte de l'apnée conviennent à tout le monde, même sans aucune expérience.</p>
       </div>
     </section>
@@ -103,7 +184,7 @@
           <h2>Comment ça se passe</h2>
         </div>
         <ol class="deroule">
-          <li>Vous cliquez sur « Payer et offrir » : une page de paiement sécurisée Stripe s'ouvre. Vous payez par carte et indiquez le prénom de la personne et, si vous le souhaitez, un petit mot.</li>
+          <li>Vous cliquez sur « Offrir en individuel » ou « Offrir en collectif » : une page de paiement sécurisée Stripe s'ouvre. Vous payez par carte et indiquez le prénom de la personne et, si vous le souhaitez, un petit mot.</li>
           <li>Stripe vous envoie aussitôt le reçu, et vous revenez sur ce site.</li>
           <li>Sous 48 h, Gaël vous envoie le bon par e-mail, avec un code unique, à imprimer ou à transférer.</li>
           <li>La personne réserve sa date sur ce site en indiquant son code : elle n'a rien à payer.</li>
@@ -129,7 +210,7 @@
       <div class="pied__bloc">
         <span class="pied__nom">Gaël Le Pennec · Apnée et plongée en fosse</span>
         <span>Paris et Île-de-France · Déplacements sur demande</span>
-        <span>[DIPLÔME] · Carte professionnelle n° [NUMÉRO]</span>
+        <span>DEJEPS plongée · MEF1 apnée · Carte professionnelle n° 0921ED0035</span>
       </div>
       <div class="pied__bloc">
         <a href="tel:+33000000000">[TÉLÉPHONE]</a>
@@ -139,6 +220,8 @@
       <div class="pied__bloc">
         <a href="apnee.html">Apnée</a>
         <a href="plongee.html">Plongée</a>
+        <a href="fosses.html">Vos fosses</a>
+        <a href="questions.html">Vos questions</a>
         <a href="reservation.html">Réserver</a>
         <a href="offrir.html">Offrir un bon cadeau</a>
         <a href="reservation.html?bon=1">Utiliser un bon cadeau</a>
@@ -148,7 +231,7 @@
     </div>
   </footer>
 
-  <script src="js/config.js?v=20261123"></script>
-  <script src="js/main.js?v=20261123"></script>
+  <script src="js/config.js?v=20261218"></script>
+  <script src="js/main.js?v=20261218"></script>
 </body>
 </html>
