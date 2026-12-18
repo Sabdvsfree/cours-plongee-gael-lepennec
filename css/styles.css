@@ -1709,3 +1709,17 @@ img.photo {
     white-space: nowrap;
   }
 }
+
+/* En-tête pleine largeur : logo calé à gauche, de l'espace avant le menu */
+.entete__barre {
+  max-width: none;
+  padding: 0 32px;
+  gap: 40px;
+}
+
+@media (max-width: 760px) {
+  .entete__barre {
+    padding: 0 16px;
+    gap: 12px;
+  }
+}
