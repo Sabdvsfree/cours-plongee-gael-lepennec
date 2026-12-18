@@ -1687,3 +1687,11 @@ img.photo {
 .choix .case {
   min-height: 36px;
 }
+
+/* Nouveau logo, plus large : la mention « Apnée & plongée en fosse » se masque
+   quand le menu complet doit tenir sur une ligne */
+@media (min-width: 1361px) {
+  .logo__metier {
+    display: none;
+  }
+}
