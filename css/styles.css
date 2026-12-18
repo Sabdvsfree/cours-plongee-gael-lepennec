@@ -1688,9 +1688,13 @@ img.photo {
   min-height: 36px;
 }
 
-/* Logo réduit, avec la mention « Apnée & plongée en fosse » à côté */
+/* Logo réduit, avec la mention « Apnée & plongée en fosse » à côté.
+   Le hublot dépasse au-dessus du texte du logo : on remonte un peu l'image
+   pour que le mot « GLPlongée » soit aligné avec le texte des onglets. */
 .logo__image {
-  height: 44px;
+  height: 34px;
+  position: relative;
+  top: -2px;
 }
 
 @media (max-width: 760px) {
@@ -1699,7 +1703,7 @@ img.photo {
   }
 
   .logo__image {
-    height: 38px;
+    height: 30px;
   }
 
   .logo__metier {
@@ -1721,5 +1725,17 @@ img.photo {
   .entete__barre {
     padding: 0 16px;
     gap: 12px;
+  }
+}
+
+/* Sur grand écran, la mention tient sur une ligne, comme les onglets */
+@media (min-width: 761px) {
+  .logo__metier {
+    line-height: 1.2;
+    font-size: 0.875rem;
+  }
+
+  .logo__metier br {
+    display: none;
   }
 }
