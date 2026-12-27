@@ -85,6 +85,8 @@ Tout ce qui est entre crochets. Dans VS Code : **Rechercher dans les fichiers** 
 - [ ] Trois avis réels, avec l'accord des personnes
 - [x] Les réponses des questions fréquentes (page `questions.html`)
 - [ ] Les photos : le site affiche pour l'instant des **photos d'illustration fictives** (Pexels, libres de droits), chargées depuis images.pexels.com. Les remplacer par les vraies photos de Gaël (dossier `images/`) avant la mise en ligne publique : chaque photo est précédée du commentaire `Photo d'illustration à remplacer`
+- [ ] `[MONTANT DE L'ACOMPTE]` : pages `reservation.html`, `questions.html` et `confirmation.html`
+- [ ] `[ACOMPTE EN CAS D'ANNULATION…]` : page `mentions-legales.html`
 - [ ] `[DÉLAI]` d'annulation et de réponse, validité des bons cadeaux
 - [x] Apnée : formules proposées, prix, diplôme d'apnée
 - [ ] Les mentions légales, à faire vérifier avant la mise en ligne publique
@@ -101,7 +103,7 @@ Le texte du site affirme ces points sans qu'ils aient été confirmés :
 - Il se déplace pour des groupes, d'autres fosses ou des sorties en mer
 - Il propose des bons cadeaux pour les trois offres, payés en ligne avant l'envoi du bon
 - Il accepte d'encaisser par Stripe (compte à son nom) et de valider chaque date à la main par e-mail
-- Aucun acompte : tout se règle sur place le jour J (espèces, chèque ou carte via Stripe), un bon cadeau dispense de paiement
+- Un acompte se paie en ligne pour avancer les frais de matériel, le reste sur place le jour J (espèces ou carte via Stripe) ; un bon cadeau dispense de paiement
 - Il propose aussi de l'apnée (découverte, cours collectifs, cours individuels)
 - Le déroulé du baptême en cinq étapes (page `bapteme.html`)
 - Le déroulé des cours (pages `cours-collectifs.html` et `cours-individuels.html`)
@@ -114,16 +116,18 @@ Le site n'a ni serveur ni base de données. Il s'appuie sur deux services gratui
 |---|---|---|
 | Recevoir les demandes de réservation | Web3Forms : le formulaire envoie chaque demande par e-mail au moniteur | Gratuit jusqu'à 250 demandes par mois |
 | Vendre les bons cadeaux | Liens de paiement Stripe : une page de paiement par carte, sans code | Pas d'abonnement, une commission par paiement |
+| Encaisser l'acompte | Lien de paiement Stripe, envoyé par e-mail une fois le créneau vérifié | Une commission par paiement |
 | Encaisser la carte le jour J | Application Stripe Dashboard (Tap to Pay) ou QR code d'un lien de paiement | Pas de terminal, une commission par paiement |
 | Valider les dates | La boîte e-mail du moniteur : il répond au client | Gratuit |
 | Suivre les bons cadeaux | Un tableau privé tenu par le moniteur (jamais dans ce dépôt) | Gratuit |
 
 ### Parcours 1 : réserver une plongée
 
-1. Le client remplit le formulaire de `reservation.html` : plongée, date souhaitée, nombre de personnes, nom, e-mail, téléphone facultatif, précisions. Il ne paie rien.
+1. Le client remplit le formulaire de `reservation.html` : plongée, date souhaitée, nombre de personnes, nom, e-mail, téléphone facultatif, précisions. Il ne paie rien à cette étape.
 2. Le moniteur reçoit un e-mail « Nouvelle demande : … » avec toutes les informations.
-3. Il vérifie le créneau de la fosse, puis répond au client : date confirmée.
-4. Le jour J, le client règle sur place : espèces, chèque, ou carte (sans contact sur le téléphone du moniteur avec Tap to Pay, ou QR code d'un lien de paiement Stripe).
+3. Il vérifie le créneau de la fosse, puis envoie au client le lien de paiement Stripe de l'acompte.
+4. Le client paie l'acompte en ligne : la date est réservée.
+5. Le jour J, le client règle le reste sur place : espèces ou carte (sans contact sur le téléphone du moniteur avec Tap to Pay, ou QR code d'un lien de paiement Stripe).
 
 ### Parcours 2 : offrir un bon cadeau
 
@@ -167,7 +171,8 @@ La clé est visible dans le code du site : c'est prévu ainsi par Web3Forms. Ell
 | Bon pass 5 séances d'apnée, individuel / collectif | 500 € / 350 € | Mêmes réglages |
 
 3. Coller les quatorze liens des bons dans `js/config.js`, rubrique `paiement`.
-4. Pour le jour J : installer l'application Stripe Dashboard sur son téléphone (iPhone sous iOS 17 ou plus, ou Android) et activer Tap to Pay. En secours, créer un lien de paiement par formule et imprimer son QR code.
+4. Créer le ou les liens de paiement de l'acompte, une fois son montant décidé.
+5. Pour le jour J : installer l'application Stripe Dashboard sur son téléphone (iPhone sous iOS 17 ou plus, ou Android) et activer Tap to Pay. En secours, créer un lien de paiement par formule et imprimer son QR code.
 
 Commencer en **mode test** de Stripe pour essayer les paiements sans vraie carte, puis passer en mode réel.
 
@@ -184,7 +189,8 @@ Pour le bon lui-même, un modèle Canva avec le prénom, l'offre, le code et la 
 
 À préparer une fois, puis copier-coller :
 
-- **Date confirmée** : date, heure, adresse de la fosse, ce qu'il faut apporter, montant à régler sur place (espèces, chèque ou carte).
+- **Créneau disponible** : date, heure, lien de paiement de l'acompte.
+- **Date confirmée**, après l'acompte : date, heure, adresse de la fosse, ce qu'il faut apporter, reste à régler sur place (espèces ou carte).
 - **Date confirmée, avec bon cadeau** : date, heure, adresse, ce qu'il faut apporter, « rien à payer ».
 - **Date indisponible** : deux ou trois autres créneaux proposés.
 - **Envoi du bon cadeau** : le PDF du bon et la marche à suivre pour réserver.

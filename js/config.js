@@ -34,6 +34,7 @@ window.REGLAGES = {
     bonApneePass5Collectif: ""         // 350 € par personne
   }
 
-  /* Pas d'acompte : les séances se règlent sur place, le jour J
-     (espèces, chèque, ou carte via l'application Stripe Dashboard). */
+  /* Acompte des séances : Gaël envoie le lien de paiement Stripe par e-mail,
+     une fois le créneau vérifié. Le reste se règle sur place, le jour J
+     (espèces, ou carte via l'application Stripe Dashboard). */
 };

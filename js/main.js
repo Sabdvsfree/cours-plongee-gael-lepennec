@@ -89,6 +89,7 @@
     var aidePersonnes = document.getElementById("aide-personnes");
     var panierDetail = document.getElementById("panier-detail");
     var panierTotal = document.getElementById("panier-total");
+    var panierPaiement = document.getElementById("panier-paiement");
 
     function cocher(nom, valeur) {
       var bouton = formulaire.querySelector('input[name="' + nom + '"][value="' + valeur + '"]');
@@ -173,6 +174,9 @@
       /* Panier */
       var tarif = TARIFS[offre];
       personnes = parseInt(champs.personnes.value, 10) || 1;
+      panierPaiement.textContent = champs.a_un_bon.checked
+        ? "Rien à payer."
+        : "Acompte en ligne, le reste sur place, le jour J.";
       if (!tarif) {
         panierDetail.textContent = "Sur mesure";
         panierTotal.textContent = "Sur devis";
@@ -290,7 +294,8 @@
         "Fosse": libelleFosse,
         "Date souhaitée": dateLisible || "à convenir",
         "Nombre de personnes": String(personnes),
-        "Montant à régler sur place": montant,
+        "Prix total": montant,
+        "Paiement": avecBon ? "rien à payer, bon cadeau" : "acompte en ligne (lien Stripe à envoyer), reste sur place",
         name: nom,
         email: email,
         "Téléphone": champs.telephone.value.trim() || "non renseigné",
@@ -392,6 +397,7 @@
 
     var codeRecu = parametres.get("code");
     document.getElementById("recap-code").hidden = !codeRecu;
+    document.getElementById("recap-acompte").hidden = Boolean(codeRecu);
     document.getElementById("suite-bon").hidden = !codeRecu;
     document.getElementById("suite-paiement").hidden = Boolean(codeRecu);
 

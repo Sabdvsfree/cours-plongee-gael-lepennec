@@ -13,7 +13,7 @@
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
-  <div class="bandeau">Apnée et plongée en fosse, près de Paris · Entrée de la fosse et matériel compris · Paiement sur place</div>
+  <div class="bandeau">Apnée et plongée en fosse, près de Paris · Entrée de la fosse et matériel compris · Acompte en ligne, solde sur place</div>
 
   <header class="entete">
     <div class="conteneur entete__barre">
@@ -38,14 +38,15 @@
     <div class="reservation__infos">
       <div class="entete-section" style="margin-bottom: 0">
         <h1 style="font-size: clamp(2rem, 4vw, 2.75rem)">Réserver une séance</h1>
-        <p class="chapeau">Indiquez l'activité, la formule, la fosse et la date souhaitée. Rien à payer en ligne : vous réglez sur place, le jour J.</p>
+        <p class="chapeau">Indiquez l'activité, la formule, la fosse et la date souhaitée. Rien à payer aujourd'hui : l'acompte se règle en ligne une fois le créneau vérifié, et le reste sur place, le jour J.</p>
       </div>
       <ol class="deroule">
         <li>Vous envoyez votre demande. Gaël la reçoit par e-mail.</li>
-        <li>Sous 48 h, il vous confirme la date par e-mail.</li>
-        <li><span>Le jour J, vous réglez sur place : <strong>espèces, chèque ou carte bancaire</strong>.</span></li>
+        <li>Sous 48 h, il vérifie le créneau et vous envoie par e-mail le lien de paiement de l'acompte.</li>
+        <li><span>Vous payez l'acompte en ligne : <strong>[MONTANT DE L'ACOMPTE]</strong>. Il sert à avancer les frais de matériel, et votre date est réservée.</span></li>
+        <li><span>Le jour J, vous réglez le reste sur place : <strong>espèces ou carte bancaire</strong>.</span></li>
       </ol>
-      <p class="petit">La carte se paie sans contact sur le téléphone de Gaël, ou en scannant un QR code avec le vôtre. Paiement sécurisé par Stripe.</p>
+      <p class="petit">L'acompte se paie par carte, sur une page Stripe. Sur place, la carte se paie sans contact sur le téléphone de Gaël, ou en scannant un QR code avec le vôtre. Paiement sécurisé par Stripe.</p>
       <p class="petit">Vous avez un bon cadeau ? Cochez la case dans le formulaire : vous n'avez rien à payer.</p>
       <p class="petit">Cours collectifs : à partir de 2 personnes réservées ensemble, 4 au maximum. Seul ? Choisissez la formule individuelle.</p>
       <p class="petit">Annulation ou report gratuit jusqu'à 48 h avant la séance. Vous préférez appeler ? [TÉLÉPHONE].</p>
@@ -109,7 +110,7 @@
       <div class="panier" id="panier" aria-live="polite">
         <span class="panier__detail" id="panier-detail"></span>
         <span class="panier__total" id="panier-total"></span>
-        <span class="panier__detail">À régler sur place, le jour J.</span>
+        <span class="panier__detail" id="panier-paiement">Acompte en ligne, le reste sur place, le jour J.</span>
       </div>
 
       <div class="champ">
@@ -181,7 +182,7 @@
     </div>
   </footer>
 
-  <script src="js/config.js?v=20261218"></script>
-  <script src="js/main.js?v=20261218"></script>
+  <script src="js/config.js?v=20261227"></script>
+  <script src="js/main.js?v=20261227"></script>
 </body>
 </html>
