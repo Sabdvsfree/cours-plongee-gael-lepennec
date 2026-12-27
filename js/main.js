@@ -79,7 +79,7 @@
   };
 
   function euros(montant) {
-    return montant.toLocaleString("fr-FR") + " €";
+    return montant.toLocaleString("fr-FR") + "\u00a0€";
   }
 
   /* Montants de l'acompte affichés dans les textes : ceux de js/config.js */
