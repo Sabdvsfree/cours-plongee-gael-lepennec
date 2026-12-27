@@ -32,6 +32,13 @@ window.REGLAGES = {
     bonApneeAisanceCollectif: "",      // 80 € par personne
     bonApneePass5Individuel: "",       // 500 €
     bonApneePass5Collectif: ""         // 350 € par personne
+  },
+
+  /* Montant de l'acompte, en euros et par personne. Le modifier ici suffit :
+     toutes les pages, le panier et l'e-mail reçu par Gaël suivent. */
+  acompte: {
+    seance: 30,      // baptême, cours, découverte, aisance, nitrox, vêtement sec
+    formation: 100   // Niveau 1, Open Water Diver, pass 5 séances d'apnée
   }
 
   /* Acompte des séances : Gaël envoie le lien de paiement Stripe par e-mail,

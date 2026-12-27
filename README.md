@@ -85,8 +85,8 @@ Tout ce qui est entre crochets. Dans VS Code : **Rechercher dans les fichiers** 
 - [ ] Trois avis réels, avec l'accord des personnes
 - [x] Les réponses des questions fréquentes (page `questions.html`)
 - [ ] Les photos : le site affiche pour l'instant des **photos d'illustration fictives** (Pexels, libres de droits), chargées depuis images.pexels.com. Les remplacer par les vraies photos de Gaël (dossier `images/`) avant la mise en ligne publique : chaque photo est précédée du commentaire `Photo d'illustration à remplacer`
-- [ ] `[MONTANT DE L'ACOMPTE]` : pages `reservation.html`, `questions.html` et `confirmation.html`
-- [ ] `[ACOMPTE EN CAS D'ANNULATION…]` : page `mentions-legales.html`
+- [ ] Montants de l'acompte (30 € et 100 € par personne) : proposition à valider avec Gaël, à modifier dans `js/config.js`, rubrique `acompte`
+- [ ] Règle d'annulation de l'acompte (remboursé ou reporté jusqu'à 48 h avant, conservé ensuite) : à valider avec Gaël, pages `mentions-legales.html`, `reservation.html` et `questions.html`
 - [ ] `[DÉLAI]` d'annulation et de réponse, validité des bons cadeaux
 - [x] Apnée : formules proposées, prix, diplôme d'apnée
 - [ ] Les mentions légales, à faire vérifier avant la mise en ligne publique
@@ -171,7 +171,7 @@ La clé est visible dans le code du site : c'est prévu ainsi par Web3Forms. Ell
 | Bon pass 5 séances d'apnée, individuel / collectif | 500 € / 350 € | Mêmes réglages |
 
 3. Coller les quatorze liens des bons dans `js/config.js`, rubrique `paiement`.
-4. Créer le ou les liens de paiement de l'acompte, une fois son montant décidé.
+4. Créer deux liens de paiement pour l'acompte, 30 € (séance ou spécialité) et 100 € (formation ou pass), avec la quantité modifiable : une unité par personne.
 5. Pour le jour J : installer l'application Stripe Dashboard sur son téléphone (iPhone sous iOS 17 ou plus, ou Android) et activer Tap to Pay. En secours, créer un lien de paiement par formule et imprimer son QR code.
 
 Commencer en **mode test** de Stripe pour essayer les paiements sans vraie carte, puis passer en mode réel.

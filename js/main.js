@@ -59,6 +59,9 @@
     "apnee-pass5": [500, 350],
     "sur-mesure": null
   };
+  /* Offres à l'acompte « formation » ; les autres sont à l'acompte « séance » */
+  var ACOMPTE_FORMATION = ["n1-anmp", "owd-ssi", "apnee-pass5"];
+  var acomptes = reglages.acompte || {};
   var MAX_ELEVES = 4;
   var NOMS_FOSSES = {
     villeneuve: "Villeneuve-la-Garenne",
@@ -74,6 +77,18 @@
     "apnee-collectif": ["apnee-aisance", "collectif"],
     "apnee-individuel": ["apnee-aisance", "individuel"]
   };
+
+  function euros(montant) {
+    return montant.toLocaleString("fr-FR") + " €";
+  }
+
+  /* Montants de l'acompte affichés dans les textes : ceux de js/config.js */
+  document.querySelectorAll("[data-acompte]").forEach(function (element) {
+    var montant = acomptes[element.dataset.acompte];
+    if (montant) {
+      element.textContent = euros(montant);
+    }
+  });
 
   var formulaire = document.getElementById("formulaire-demande");
 
@@ -103,8 +118,16 @@
       return bouton ? bouton.value : "";
     }
 
-    function euros(montant) {
-      return montant.toLocaleString("fr-FR") + " €";
+    /* Total, acompte et reste d'une demande. null = sur devis */
+    function calculer(offre, formule, personnes) {
+      var tarif = TARIFS[offre];
+      if (!tarif) {
+        return null;
+      }
+      var nombre = formule === "collectif" ? personnes : 1;
+      var total = (formule === "collectif" ? tarif[1] : tarif[0]) * nombre;
+      var acompte = (ACOMPTE_FORMATION.indexOf(offre) !== -1 ? acomptes.formation : acomptes.seance) * nombre;
+      return { total: total, acompte: acompte, reste: total - acompte };
     }
 
     /* Préremplissage depuis l'adresse de la page */
@@ -174,9 +197,10 @@
       /* Panier */
       var tarif = TARIFS[offre];
       personnes = parseInt(champs.personnes.value, 10) || 1;
-      panierPaiement.textContent = champs.a_un_bon.checked
-        ? "Rien à payer."
-        : "Acompte en ligne, le reste sur place, le jour J.";
+      var prix = calculer(offre, formule, personnes);
+      panierPaiement.textContent = !prix ? "Acompte précisé dans le devis, le reste sur place."
+        : champs.a_un_bon.checked ? "Rien à payer."
+        : "Acompte en ligne : " + euros(prix.acompte) + ". Reste sur place, le jour J : " + euros(prix.reste) + ".";
       if (!tarif) {
         panierDetail.textContent = "Sur mesure";
         panierTotal.textContent = "Sur devis";
@@ -279,10 +303,13 @@
       var libelleFormule = formule === "collectif" ? "Collectif" : formule === "individuel" ? "Individuel" : "Sur mesure";
       var libelleFosse = NOMS_FOSSES[fosse] || fosse;
       var dateLisible = champs.date.value ? champs.date.value.split("-").reverse().join("/") : "";
-      var tarif = TARIFS[offre];
-      var montant = !tarif ? "sur devis"
-        : avecBon ? "rien, bon cadeau"
-        : euros(formule === "collectif" ? tarif[1] * personnes : tarif[0]);
+      var prix = calculer(offre, formule, personnes);
+      function afficher(cle) {
+        return !prix ? "sur devis" : avecBon ? "rien, bon cadeau" : euros(prix[cle]);
+      }
+      var montant = afficher("total");
+      var acompte = afficher("acompte");
+      var reste = afficher("reste");
 
       /* Ce que le moniteur lit dans son e-mail */
       var demande = {
@@ -295,7 +322,8 @@
         "Date souhaitée": dateLisible || "à convenir",
         "Nombre de personnes": String(personnes),
         "Prix total": montant,
-        "Paiement": avecBon ? "rien à payer, bon cadeau" : "acompte en ligne (lien Stripe à envoyer), reste sur place",
+        "Acompte à demander en ligne": acompte,
+        "Reste à régler sur place": reste,
         name: nom,
         email: email,
         "Téléphone": champs.telephone.value.trim() || "non renseigné",
@@ -311,7 +339,9 @@
         formule: libelleFormule,
         fosse: libelleFosse,
         personnes: String(personnes),
-        montant: montant
+        montant: montant,
+        acompte: acompte,
+        reste: reste
       });
       if (dateLisible) {
         suite.set("date", dateLisible);
@@ -398,6 +428,7 @@
     var codeRecu = parametres.get("code");
     document.getElementById("recap-code").hidden = !codeRecu;
     document.getElementById("recap-acompte").hidden = Boolean(codeRecu);
+    document.getElementById("recap-reste").hidden = Boolean(codeRecu);
     document.getElementById("suite-bon").hidden = !codeRecu;
     document.getElementById("suite-paiement").hidden = Boolean(codeRecu);
 
